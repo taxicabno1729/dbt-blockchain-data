@@ -6,43 +6,43 @@ models:
     columns:
       - name: tx_hash
         description: Unique transaction hash
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: block_number
-        tests:
+        data_tests:
           - not_null
       - name: from_address
-        tests:
+        data_tests:
           - not_null
       - name: to_address
-        tests:
+        data_tests:
           - not_null
       - name: value_eth
-        tests:
+        data_tests:
           - not_null
 
   - name: fact_daily_tx_volume
     description: Daily aggregated transaction count and volume.
     columns:
       - name: transaction_date
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: tx_count
-        tests:
+        data_tests:
           - not_null
       - name: total_value_eth
-        tests:
+        data_tests:
           - not_null
 
   - name: dim_addresses
     description: One row per address seen in transactions.
     columns:
       - name: address
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: appearance_count
-        tests:
+        data_tests:
           - not_null
