@@ -1,0 +1,30 @@
+name: "dbt_blockchain_data"
+version: "1.0.0"
+config-version: 2
+
+# Local, credential-free profile: a single DuckDB file built from synthetic
+# seed fixtures. See README for how to point this at a real warehouse.
+profile: "dbt_blockchain_data"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_blockchain_data:
+    +materialized: view
+    stg:
+      +materialized: view
+    mart:
+      +materialized: table
+
+vars:
+  # Synthetic fixture is intentionally small; override for real data.
+  min_tx_value_eth: 0.0
