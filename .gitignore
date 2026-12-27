@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+ENV/
+env/
+
+# dbt artifacts
+target/
+dbt_packages/
+logs/
+*.duckdb
+*.duckdb.wal
+
+# Env / secrets
+.env
+.env.local
+
+# Testing / tooling
+.pytest_cache/
+.coverage
+.ruff_cache/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
